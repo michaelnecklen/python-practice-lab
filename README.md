@@ -6,6 +6,9 @@ Python Practice Lab contains small programs that reinforce one programming
 connection at a time. The lab separates concepts that became difficult to trace
 when several appeared together in a larger project.
 
+Virtual-environment creation and activation are documented in
+[`docs/VIRTUAL_ENVIRONMENT_SETUP.md`](docs/VIRTUAL_ENVIRONMENT_SETUP.md).
+
 ## Learning Process
 
 Each exercise follows this cycle:
