@@ -40,4 +40,8 @@ Check Python syntax:
 
 `python -m py_compile storage_converter.py`
 
-Automated tests will be added as the next step.
+Run the automated test suite:
+
+`python -m unittest discover -s tests -v`
+
+The current test verifies that `2048` bytes produces `2.0` kibibytes.

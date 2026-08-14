@@ -129,3 +129,69 @@ storage_converter.py
   ```text
   Build → run → trace → document → laugh → continue
   ```
+
+### Supplied Input Versus Generated Actual Result
+
+In this test:
+
+```python
+actual = bytes_to_kib(2048)
+expected = 2.0
+```
+
+- `2048` is the controlled input supplied by the test designer.
+- `2.0` is the expected result supplied by the test designer.
+- `actual` is not supplied directly.
+- The real `bytes_to_kib()` function calculates `2048 / 1024`.
+- The function returns `2.0`, and `actual` receives that returned value.
+- `assertEqual(actual, expected)` compares the live production result with the
+  specified requirement.
+
+The test supplies the problem and the expected answer. Production code must
+perform the operation that connects them.
+
+### Proving That the Test Can Detect a Failure
+
+I temporarily changed:
+
+```python
+expected = 2.0
+```
+
+to:
+
+```python
+expected = 3.0
+```
+
+Production code still calculated and returned `2.0`, so the assertion became:
+
+```text
+assertEqual(2.0, 3.0)
+```
+
+The test reported:
+
+```text
+AssertionError: 2.0 != 3.0
+FAILED (failures=1)
+```
+
+This intentional failure proved that the test detects a disagreement between
+the actual production result and the expected requirement.
+
+After restoring `expected = 2.0`, the test passed again.
+
+### Compilation Versus Behavioral Testing
+
+- Python automatically compiles source code into bytecode when running or
+  importing it.
+- Running `py_compile` separately is optional; Python does not require this
+  manual step before `unittest`.
+- `py_compile` provides a focused syntax and indentation check without running
+  the test.
+- `unittest` imports and executes the code, then checks its behavior.
+- `expected = 3.0` passed compilation because it was valid Python syntax.
+- The test failed at runtime because `2.0` did not equal `3.0`.
+- This lab uses `py_compile` during final pre-commit verification as an
+  additional, inexpensive check.
